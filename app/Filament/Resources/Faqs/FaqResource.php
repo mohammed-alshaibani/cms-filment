@@ -16,6 +16,8 @@ use Filament\Tables\Table;
 
 class FaqResource extends Resource
 {
+    use \LaraZeus\SpatieTranslatable\Resources\Concerns\Translatable;
+
     protected static ?string $model = Faq::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;

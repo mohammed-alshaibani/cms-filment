@@ -19,9 +19,11 @@ class SubscriberForm
                     ->required(),
                 TextInput::make('name'),
                 Toggle::make('is_active')
-                    ->required(),
+                    ->required()
+                    ->default(true),
                 DateTimePicker::make('subscribed_at')
-                    ->required(),
+                    ->required()
+                    ->default(now()),
             ]);
     }
 }

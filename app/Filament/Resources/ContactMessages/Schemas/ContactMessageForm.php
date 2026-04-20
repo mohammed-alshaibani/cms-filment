@@ -4,6 +4,7 @@ namespace App\Filament\Resources\ContactMessages\Schemas;
 
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
 
 class ContactMessageForm
@@ -24,10 +25,16 @@ class ContactMessageForm
                 Textarea::make('message')
                     ->required()
                     ->columnSpanFull(),
-                TextInput::make('status')
+                Select::make('status')
+                    ->options([
+                        'unread' => 'Unread',
+                        'actioned' => 'Actioned',
+                        'archived' => 'Archived',
+                    ])
                     ->required()
                     ->default('unread'),
                 Textarea::make('notes')
+                    ->rows(3)
                     ->columnSpanFull(),
             ]);
     }

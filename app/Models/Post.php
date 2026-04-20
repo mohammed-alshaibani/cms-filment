@@ -5,20 +5,31 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Translatable\HasTranslations;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
+use RalphJSmit\Laravel\SEO\Support\HasSEO;
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
 
-class Post extends Model
+class Post extends Model implements HasMedia
 {
-    use HasTranslations, SoftDeletes;
+    use HasTranslations, SoftDeletes, InteractsWithMedia, HasSEO, HasSlug;
 
     protected $fillable = [
-        'title', 'slug', 'content', 'excerpt',
-        'blog_category_id', 'author_id', 'is_featured', 'published_at',
+        'title',
+        'slug',
+        'content',
+        'excerpt',
+        'blog_category_id',
+        'author_id',
+        'is_featured',
+        'published_at',
     ];
 
     public $translatable = ['title', 'content', 'excerpt'];
 
     protected $casts = [
-        'is_featured'  => 'boolean',
+        'is_featured' => 'boolean',
         'published_at' => 'datetime',
     ];
 
@@ -35,5 +46,14 @@ class Post extends Model
     public function isPublished(): bool
     {
         return $this->published_at !== null && $this->published_at->isPast();
+    }
+
+    public function getSlugOptions(): SlugOptions
+    {
+        return SlugOptions::create()
+            ->generateSlugsFrom(function ($model) {
+                return $model->getTranslation('title', 'en') ?: $model->title;
+            })
+            ->saveSlugsTo('slug');
     }
 }

@@ -8,6 +8,8 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListBlogCategories extends ListRecords
 {
+    use \LaraZeus\SpatieTranslatable\Resources\Pages\ListRecords\Concerns\Translatable;
+
     protected static string $resource = BlogCategoryResource::class;
 
     protected function getHeaderActions(): array

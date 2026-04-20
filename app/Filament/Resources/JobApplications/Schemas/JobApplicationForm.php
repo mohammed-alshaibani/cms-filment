@@ -4,6 +4,8 @@ namespace App\Filament\Resources\JobApplications\Schemas;
 
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\FileUpload;
 use Filament\Schemas\Schema;
 
 class JobApplicationForm
@@ -12,9 +14,11 @@ class JobApplicationForm
     {
         return $schema
             ->components([
-                TextInput::make('vacancy_id')
+                Select::make('vacancy_id')
+                    ->relationship('vacancy', 'title')
                     ->required()
-                    ->numeric(),
+                    ->searchable()
+                    ->preload(),
                 TextInput::make('name')
                     ->required(),
                 TextInput::make('email')
@@ -23,10 +27,21 @@ class JobApplicationForm
                     ->required(),
                 TextInput::make('phone')
                     ->tel(),
-                TextInput::make('resume_path'),
+                FileUpload::make('resume_path')
+                    ->disk('public')
+                    ->directory('resumes')
+                    ->required(),
                 Textarea::make('cover_letter')
+                    ->rows(5)
                     ->columnSpanFull(),
-                TextInput::make('status')
+                Select::make('status')
+                    ->options([
+                        'new' => 'New',
+                        'reviewed' => 'Reviewed',
+                        'shortlisted' => 'Shortlisted',
+                        'rejected' => 'Rejected',
+                        'hired' => 'Hired',
+                    ])
                     ->required()
                     ->default('new'),
             ]);

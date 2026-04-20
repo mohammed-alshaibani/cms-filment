@@ -10,6 +10,8 @@ use Filament\Resources\Pages\EditRecord;
 
 class EditService extends EditRecord
 {
+    use \LaraZeus\SpatieTranslatable\Resources\Pages\EditRecord\Concerns\Translatable;
+
     protected static string $resource = ServiceResource::class;
 
     protected function getHeaderActions(): array

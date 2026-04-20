@@ -5,23 +5,31 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Translatable\HasTranslations;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class Vacancy extends Model
+class Vacancy extends Model implements HasMedia
 {
-    use HasTranslations, SoftDeletes;
+    use HasTranslations, SoftDeletes, InteractsWithMedia;
 
     protected $table = 'vacancies';
 
     protected $fillable = [
-        'title', 'description', 'location', 'requirements',
-        'type', 'department', 'is_active', 'deadline',
+        'title',
+        'description',
+        'location',
+        'requirements',
+        'type',
+        'department',
+        'is_active',
+        'deadline',
     ];
 
     public $translatable = ['title', 'description', 'location', 'requirements'];
 
     protected $casts = [
         'is_active' => 'boolean',
-        'deadline'  => 'date',
+        'deadline' => 'date',
     ];
 
     public function applications()

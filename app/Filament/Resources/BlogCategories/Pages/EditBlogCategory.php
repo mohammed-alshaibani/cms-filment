@@ -8,6 +8,8 @@ use Filament\Resources\Pages\EditRecord;
 
 class EditBlogCategory extends EditRecord
 {
+    use \LaraZeus\SpatieTranslatable\Resources\Pages\EditRecord\Concerns\Translatable;
+
     protected static string $resource = BlogCategoryResource::class;
 
     protected function getHeaderActions(): array

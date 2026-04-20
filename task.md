@@ -17,18 +17,18 @@
 - `[x]` Generate all 11 Filament Resources (Category, Page, Service, PortfolioItem, BlogCategory, Post, Vacancy, JobApplication, Faq, ContactMessage, Subscriber)
 
 ## Phase 3: Data Architecture & Extensions
-- `[ ]` Database migrations for all models with `SoftDeletes`
-- `[ ]` Configure `spatie/laravel-translatable` for multilingual fields (Post, Service, etc.)
-- `[ ]` Setup Spatie Media Library with responsive image optimizations (WebP)
-- `[ ]` Integrate `ralphjsmit/laravel-seo` for model-level metadata
+- `[x]` Database migrations for all models with `SoftDeletes`
+- `[x]` Configure `spatie/laravel-translatable` for multilingual fields (Post, Service, etc.)
+- `[x]` Setup Spatie Media Library with responsive image optimizations (WebP)
+- `[x]` Integrate `ralphjsmit/laravel-seo` for model-level metadata
 
 ## Phase 4: Administrative Resource Development
-- `[ ]` **Pages:** Hierarchical structure + Dynamic Block Builder
-- `[ ]` **Services:** Categories, pricing, and detail management
-- `[ ]` **Portfolio:** Project grid, client attribution, and gallery management
-- `[ ]` **Media Center/Blog:** Category/Tag system and post scheduling
-- `[ ]` **Careers:** Job postings and Applicant tracking (Resume downloads)
-- `[ ]` **FAQ:** Categorized Q&A system
+- `[x]` **Pages:** Hierarchical structure + Dynamic Block Builder
+- `[x]` **Services:** Categories, pricing, and detail management
+- `[x]` **Portfolio:** Project grid, client attribution, and gallery management
+- `[x]` **Media Center/Blog:** Category/Tag system and post scheduling
+- `[x]` **Careers:** Job postings and Applicant tracking (Resume downloads)
+- `[x]` **FAQ:** Categorized Q&A system
 - `[ ]` **Lead Triage:** Inbox for contact messages with status tracking
 - `[ ]` **Newsletters:** Subscriber list management and export
 

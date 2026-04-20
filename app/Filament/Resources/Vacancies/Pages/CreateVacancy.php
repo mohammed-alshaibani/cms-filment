@@ -7,5 +7,7 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateVacancy extends CreateRecord
 {
+    use \LaraZeus\SpatieTranslatable\Resources\Pages\CreateRecord\Concerns\Translatable;
+
     protected static string $resource = VacancyResource::class;
 }

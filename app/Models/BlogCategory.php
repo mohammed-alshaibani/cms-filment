@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Translatable\HasTranslations;
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
 
 class BlogCategory extends Model
 {
-    use HasTranslations;
+    use HasTranslations, HasSlug;
 
     protected $fillable = ['name', 'slug', 'description'];
 
@@ -16,5 +18,14 @@ class BlogCategory extends Model
     public function posts()
     {
         return $this->hasMany(Post::class);
+    }
+
+    public function getSlugOptions(): SlugOptions
+    {
+        return SlugOptions::create()
+            ->generateSlugsFrom(function ($model) {
+                return $model->getTranslation('name', 'en') ?: $model->name;
+            })
+            ->saveSlugsTo('slug');
     }
 }

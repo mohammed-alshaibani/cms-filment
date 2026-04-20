@@ -7,5 +7,7 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateBlogCategory extends CreateRecord
 {
+    use \LaraZeus\SpatieTranslatable\Resources\Pages\CreateRecord\Concerns\Translatable;
+
     protected static string $resource = BlogCategoryResource::class;
 }

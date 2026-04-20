@@ -16,6 +16,8 @@ We need to install the core plugins that power our "Rich Media", "SEO", and "Mul
 - [NEW] `filament/spatie-laravel-translatable-plugin`: To integrate translations into Filament.
 - [NEW] `ralphjsmit/laravel-seo`: For SEO metadata management.
 - [NEW] `spatie/laravel-settings`: For global site configurations.
+- [NEW] `spatie/laravel-sluggable`: For automated slug generation across models.
+- [NEW] `spatie/laravel-permission`: For role and permission management.
 
 ---
 
@@ -29,15 +31,17 @@ We will create a series of migrations and models to support the consolidated fea
 
 #### **Services & Portfolio**
 - **Table:** `categories` (Used for categorizing Services and Portfolio)
+- **Fields:** `name` (json), `slug` (unique), `description` (json), `is_active` (boolean).
 - **Table:** `services`
-- **Fields:** `title` (json), `slug`, `description` (json), `icon`, `is_active`.
+- **Fields:** `title` (json), `slug` (unique), `description` (json), `icon`, `is_active`.
 - **Table:** `portfolio_items`
-- **Fields:** `title` (json), `slug`, `client_name`, `completion_date`, `description` (json), `is_published`.
+- **Fields:** `title` (json), `slug` (unique), `client_name`, `completion_date`, `description` (json), `is_published`.
 
 #### **Blog & Media**
 - **Table:** `blog_categories`
+- **Fields:** `name` (json), `slug` (unique), `is_active` (boolean).
 - **Table:** `posts`
-- **Fields:** `title` (json), `slug`, `content` (json), `published_at`, `category_id`, `author_id`.
+- **Fields:** `title` (json), `slug` (unique), `content` (json), `published_at`, `category_id`, `author_id`.
 
 #### **Careers (HR)**
 - **Table:** `jobs`
@@ -69,6 +73,9 @@ For each model, we will generate a Filament Resource in `app/Filament/Resources/
 ## Technical Safeguards
 - **Soft Deletes:** Enabled for `Page`, `Service`, `PortfolioItem`, `Post`, and `Job` to protect against accidental deletion.
 - **Media Optimization:** Configured with Spatie Media Library to use modern formats like WebP.
+- **Slug Generation:** `spatie/laravel-sluggable` will be implemented on all applicable models (`Page`, `Service`, `PortfolioItem`, `Post`, `Category`, `BlogCategory`) to auto-generate slugs from the `title` or `name` field using standard callbacks.
+- **SEO Integration:** Models requiring SEO data (`Page`, `Service`, `PortfolioItem`, `Post`) will implement the `HasSEO` trait from `ralphjsmit/laravel-seo`. Polymorphic routing schema will be published and verified for SEO models.
+- **Roles & Permissions:** `spatie/laravel-permission` will handle RBAC. Default roles will include "Admin" with all permissions enabled by default. Filament resources will restrict access by verifying against the defined permissions.
 
 ## Verification Plan
 

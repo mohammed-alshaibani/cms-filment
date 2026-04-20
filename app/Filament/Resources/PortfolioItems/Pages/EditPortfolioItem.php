@@ -10,6 +10,8 @@ use Filament\Resources\Pages\EditRecord;
 
 class EditPortfolioItem extends EditRecord
 {
+    use \LaraZeus\SpatieTranslatable\Resources\Pages\EditRecord\Concerns\Translatable;
+
     protected static string $resource = PortfolioItemResource::class;
 
     protected function getHeaderActions(): array

@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table) {
@@ -13,6 +12,8 @@ return new class extends Migration
             $table->json('name');
             $table->string('slug')->unique();
             $table->string('type')->default('general'); // 'service', 'portfolio', 'general'
+            $table->json('description')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }
