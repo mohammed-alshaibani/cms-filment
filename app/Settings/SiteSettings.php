@@ -31,6 +31,17 @@ class SiteSettings extends Settings
     // Features
     public bool $maintenance_mode;
 
+    // Home Page Hero
+    public array $hero_title;
+    public array $hero_subtitle;
+    public ?string $primary_font_color;
+    public ?string $hero_bg_image;
+
+    // Home Page About
+    public array $about_title;
+    public array $about_description;
+    public array $about_highlights;
+
     public static function group(): string
     {
         return 'site';

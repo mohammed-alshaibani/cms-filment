@@ -3,53 +3,23 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Translatable\HasTranslations;
-use Spatie\MediaLibrary\HasMedia;
-use Spatie\MediaLibrary\InteractsWithMedia;
-use RalphJSmit\Laravel\SEO\Support\HasSEO;
-use Spatie\Sluggable\HasSlug;
-use Spatie\Sluggable\SlugOptions;
 
-class Service extends Model implements HasMedia
+class Service extends Model
 {
-    use HasTranslations, SoftDeletes, InteractsWithMedia, HasSEO, HasSlug;
+    use HasTranslations;
 
-    protected $fillable = [
-        'title',
-        'slug',
-        'description',
-        'short_description',
-        'icon',
-        'category_id',
-        'pricing_packages',
-        'sort_order',
-        'is_active',
-    ];
+    protected $fillable = ['title', 'tags', 'icon', 'is_active', 'order'];
 
-    public $translatable = ['title', 'description', 'short_description'];
+    public $translatable = ['title', 'tags'];
 
     protected $casts = [
-        'pricing_packages' => 'array',
         'is_active' => 'boolean',
+        'order'     => 'integer',
     ];
 
-    public function category()
+    public function scopeActive($query)
     {
-        return $this->belongsTo(Category::class);
-    }
-
-    public function portfolioItems()
-    {
-        return $this->hasMany(PortfolioItem::class);
-    }
-
-    public function getSlugOptions(): SlugOptions
-    {
-        return SlugOptions::create()
-            ->generateSlugsFrom(function ($model) {
-                return $model->getTranslation('title', 'en') ?: $model->title;
-            })
-            ->saveSlugsTo('slug');
+        return $query->where('is_active', true)->orderBy('order');
     }
 }

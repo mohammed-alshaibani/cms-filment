@@ -3,33 +3,22 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Translatable\HasTranslations;
-use Spatie\MediaLibrary\HasMedia;
-use Spatie\MediaLibrary\InteractsWithMedia;
-use RalphJSmit\Laravel\SEO\Support\HasSEO;
-use Spatie\Sluggable\HasSlug;
-use Spatie\Sluggable\SlugOptions;
 
-class Page extends Model implements HasMedia
+class Page extends Model
 {
-    use HasTranslations, SoftDeletes, InteractsWithMedia, HasSEO, HasSlug;
+    use HasTranslations;
 
-    protected $fillable = ['title', 'slug', 'content', 'excerpt', 'is_visible'];
+    protected $fillable = ['title', 'content_blocks', 'slug', 'seo_keywords', 'is_published'];
 
-    public $translatable = ['title', 'excerpt'];
+    public $translatable = ['title', 'content_blocks', 'seo_keywords'];
 
     protected $casts = [
-        'content' => 'array',
-        'is_visible' => 'boolean',
+        'is_published' => 'boolean',
     ];
 
-    public function getSlugOptions(): SlugOptions
+    public function scopePublished($query)
     {
-        return SlugOptions::create()
-            ->generateSlugsFrom(function ($model) {
-                return $model->getTranslation('title', 'en') ?: $model->title;
-            })
-            ->saveSlugsTo('slug');
+        return $query->where('is_published', true);
     }
 }
